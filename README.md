@@ -1,4 +1,4 @@
-# MetroMind AI
+# MetroMind AI (Currently in Maintaining Phase)
 
 <p align="center">
   <b>Applying mathematical models to solve real-world public transit challenges.</b>
