@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="[https://metromind-architecture.netlify.app/]">
+  <a href="https://metromind-architecture.netlify.app/">
     <img src="https://img.shields.io/badge/🏗️_SYSTEM_ARCHITECTURE-Explore_Design-6366F1?style=for-the-badge&logo=diagrams.net&logoColor=white" alt="Explore System Architecture" />
   </a>
 
