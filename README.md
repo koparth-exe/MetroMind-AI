@@ -1,4 +1,5 @@
-# MetroMind AI (Under Maintenance)
+# MetroMind AI
+<b>Deployment Status:</b> The frontend preview is live, but the backend is currently not deployed. Features requiring backend services may be unavailable.
 
 <p align="center">
   <b>Applying mathematical models to solve real-world public transit challenges.</b>
