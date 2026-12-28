@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\candidate.json",
+    "sha256": "be4ba4a23974232b6451c60f35fc01fa23f2115ffe83b4bbc4640040ccb842b2",
+    "bytes": 16424
+  },
+  "artifact": {
+    "path": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\metromind-ai-architecture.html",
+    "sha256": "3d9af2dfe30648b189e615d9a817179a43755004f934824ff9c7d2d75a4eab79",
+    "bytes": 799162
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\review-2\\metromind-ai-architecture.finalize.json",
+    "summaryReceipt": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\review-2\\metromind-ai-architecture.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\review-2\\metromind-ai-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.0.1",
+    "availableVersion": "3.4.0",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.4.0",
+    "severity": "normal",
+    "checkedAt": "2026-12-28T06:47:57.141Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.0.1 → 3.4.0. A previous check at 2026-12-28T06:47:57.141Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.4.0. The installed Skill has not changed; ask to snooze or ignore this reminder.",
+    "eventKey": "archify@sha256:559015d0ad1e863ad381d6fe42c0b7362a966a5d3ac41b161681603213dfa799"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6571,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "math-to-data",
+            "from": "math_service",
+            "to": "data_service",
+            "label": "datasets",
+            "collectionIndex": 17,
+            "artifactIndex": 18
+          },
+          "bends": 3,
+          "stretch": 1.07
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "math_service → data_service needs 3 bends: move node math_service or data_service so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

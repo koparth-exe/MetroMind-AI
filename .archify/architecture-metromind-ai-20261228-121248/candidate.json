@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "MetroMind AI — Runtime Architecture",
+    "locale": "en",
+    "output": ".archify/architecture-metromind-ai-20261228-121248/metromind-ai-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/koparth-exe/MetroMind-AI.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "acd1ff35de9c5b1c9506c8155067706ccab8717f"
+    },
+    "views": [
+      {
+        "id": "main-path",
+        "label": "Primary Request Path",
+        "focus": ["user", "spa", "api_client", "proxy", "fastapi", "domain_guard", "data_service", "memory_store"],
+        "note": "Operator actions flow through the React SPA, Orval client, /api proxy, FastAPI gateway, and mode-isolated in-memory store."
+      },
+      {
+        "id": "ml-risk-pipeline",
+        "label": "ML & Risk Engine",
+        "focus": ["fastapi", "math_service", "ml_core", "risk_service", "risk_math", "data_service"],
+        "note": "Scikit-learn regressors run on 80/20 chronological splits; RiskEngineService serves GET /risk while RiskPage posts to MathEngineService."
+      },
+      {
+        "id": "browser-deps",
+        "label": "Browser & External I/O",
+        "focus": ["user", "spa", "local_storage", "map_cdn", "math_service", "gemini_api"],
+        "note": "Client stores theme/mode in localStorage, loads Leaflet/fonts/tiles externally, and backend calls Gemini optionally with fallback."
+      },
+      {
+        "id": "mode-isolation",
+        "label": "Mode & CSV Boundary",
+        "focus": ["domain_guard", "data_service", "memory_store"],
+        "note": "RAILWAY and BUS never share records, routes, or capacities; CsvDataValidator rejects cross-mode rows and malformed CSV uploads."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "map_cdn",
+      "type": "external",
+      "label": "External CDNs & Tiles",
+      "sublabel": "unpkg · Fonts · OSM",
+      "pos": [276, 18],
+      "size": [190, 58],
+      "sources": [
+        { "path": "artifacts/metromind-ai/index.html", "line": 16, "end_line": 30, "label": "Leaflet CDN & Inter font" },
+        { "path": "artifacts/metromind-ai/src/components/mumbai-map.tsx", "line": 32, "end_line": 35, "label": "OpenStreetMap tileLayer" }
+      ]
+    },
+    {
+      "id": "user",
+      "type": "external",
+      "icon": "person",
+      "label": "Browser User",
+      "sublabel": "Operator / Commuter",
+      "pos": [34, 140],
+      "size": [148, 62],
+      "sources": [
+        { "path": "artifacts/metromind-ai/src/App.tsx", "line": 23, "end_line": 38, "label": "13 SPA routes" },
+        { "path": "artifacts/metromind-ai/src/pages/data/data-page.tsx", "line": 56, "end_line": 88, "label": "CSV file upload" }
+      ]
+    },
+    {
+      "id": "spa",
+      "type": "frontend",
+      "label": "MetroMind Web SPA",
+      "sublabel": "React 19 · Vite 7 · Wouter",
+      "tag": "13 routes · fallback",
+      "pos": [276, 140],
+      "size": [190, 62],
+      "sources": [
+        { "path": "artifacts/metromind-ai/src/main.tsx", "line": 8, "end_line": 17, "label": "createRoot entrypoint" },
+        { "path": "artifacts/metromind-ai/src/App.tsx", "line": 19, "end_line": 64, "label": "Router & QueryClient" },
+        { "path": "artifacts/metromind-ai/src/components/metro-shell.tsx", "line": 39, "end_line": 190, "label": "Shell & mode context" }
+      ]
+    },
+    {
+      "id": "api_client",
+      "type": "frontend",
+      "label": "API Client Layer",
+      "sublabel": "Orval · React Query · Fetch",
+      "tag": "@workspace/api-client",
+      "pos": [584, 140],
+      "size": [196, 62],
+      "sources": [
+        { "path": "lib/api-spec/orval.config.ts", "line": 16, "end_line": 42, "label": "Orval codegen config" },
+        { "path": "lib/api-client-react/src/generated/api.ts", "line": 69, "end_line": 1089, "label": "Generated /api hooks" },
+        { "path": "lib/api-client-react/src/custom-fetch.ts", "line": 325, "end_line": 371, "label": "customFetch wrapper" }
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "cloud",
+      "label": "Edge / Dev /api Proxy",
+      "sublabel": "Vercel rewrite · Vite proxy",
+      "tag": "no auth layer",
+      "pos": [898, 140],
+      "size": [196, 62],
+      "sources": [
+        { "path": "vercel.json", "line": 1, "end_line": 20, "label": "Railway /api rewrite" },
+        { "path": "artifacts/metromind-ai/vercel.json", "line": 1, "end_line": 19, "label": "App vercel.json rewrite" },
+        { "path": "artifacts/metromind-ai/vite.config.ts", "line": 59, "end_line": 79, "label": "Dev & preview proxy" }
+      ]
+    },
+    {
+      "id": "local_storage",
+      "type": "database",
+      "label": "localStorage",
+      "sublabel": "theme & mode keys",
+      "tag": "browser only",
+      "pos": [276, 254],
+      "size": [190, 58],
+      "sources": [
+        { "path": "artifacts/metromind-ai/index.html", "line": 24, "end_line": 28, "label": "metromind-theme read" },
+        { "path": "artifacts/metromind-ai/src/components/metro-shell.tsx", "line": 37, "end_line": 63, "label": "transport-mode key" }
+      ]
+    },
+    {
+      "id": "domain_guard",
+      "type": "security",
+      "label": "Mode & CSV Boundary",
+      "sublabel": "Registry · CsvDataValidator",
+      "tag": "RAILWAY | BUS only",
+      "pos": [276, 424],
+      "size": [190, 62],
+      "sources": [
+        { "path": "backend/app/domain/transport/enums.py", "line": 6, "end_line": 32, "label": "TransportMode.normalize" },
+        { "path": "backend/app/domain/transport/registry.py", "line": 8, "end_line": 36, "label": "transport_registry" },
+        { "path": "backend/app/domain/data/csv_validator.py", "line": 84, "end_line": 95, "label": "CsvDataValidator" }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI Gateway",
+      "sublabel": "5 routers · CORS · /api",
+      "tag": "uvicorn app.main:app",
+      "pos": [898, 424],
+      "size": [196, 62],
+      "sources": [
+        { "path": "backend/app/main.py", "line": 25, "end_line": 54, "label": "create_app & routers" },
+        { "path": "backend/app/core/exceptions.py", "line": 28, "end_line": 68, "label": "Exception handlers" },
+        { "path": "backend/app/core/config.py", "line": 26, "end_line": 43, "label": "Env Settings" }
+      ]
+    },
+    {
+      "id": "data_service",
+      "type": "backend",
+      "label": "TransportDataService",
+      "sublabel": "summary · CSV · dashboard",
+      "pos": [276, 558],
+      "size": [190, 62],
+      "sources": [
+        { "path": "backend/app/services/data_service.py", "line": 63, "end_line": 98, "label": "Mode-isolated access" },
+        { "path": "backend/app/services/data_service.py", "line": 180, "end_line": 251, "label": "CSV load & dashboard" },
+        { "path": "backend/app/api/routes/data.py", "line": 40, "end_line": 135, "label": "/api/data routes" }
+      ]
+    },
+    {
+      "id": "risk_math",
+      "type": "backend",
+      "label": "Risk Scoring Engine",
+      "sublabel": "norm.sf(z) · 60/40 score",
+      "tag": "pure math",
+      "pos": [584, 558],
+      "size": [196, 62],
+      "sources": [
+        { "path": "backend/app/mathematics/risk/probability.py", "line": 52, "end_line": 120, "label": "overload probability" },
+        { "path": "backend/app/mathematics/risk/scoring.py", "line": 152, "end_line": 219, "label": "60/40 risk scoring" },
+        { "path": "backend/app/mathematics/risk/engine.py", "line": 102, "end_line": 219, "label": "assess_route_risk" }
+      ]
+    },
+    {
+      "id": "risk_service",
+      "type": "backend",
+      "label": "RiskEngineService",
+      "sublabel": "GET /api/risk/{mode}*",
+      "tag": "per-route API",
+      "pos": [898, 558],
+      "size": [196, 62],
+      "sources": [
+        { "path": "backend/app/services/risk_service.py", "line": 74, "end_line": 84, "label": "RiskEngineService" },
+        { "path": "backend/app/services/risk_service.py", "line": 245, "end_line": 307, "label": "compute_mode_risk" },
+        { "path": "backend/app/api/routes/risk.py", "line": 59, "end_line": 160, "label": "GET /risk & /summary" }
+      ]
+    },
+    {
+      "id": "memory_store",
+      "type": "database",
+      "label": "In-Memory Mode Stores",
+      "sublabel": "_ModeStore · Lock · 2688/mode",
+      "tag": "ephemeral · no DB",
+      "pos": [276, 692],
+      "size": [190, 62],
+      "sources": [
+        { "path": "backend/app/services/data_service.py", "line": 50, "end_line": 76, "label": "_ModeStore + Lock" },
+        { "path": "backend/app/domain/data/demo.py", "line": 63, "end_line": 149, "label": "Synthetic 28-day demo" },
+        { "path": "backend/app/domain/transport/fleet.py", "line": 38, "end_line": 51, "label": "Railway=3000 Bus=70" }
+      ]
+    },
+    {
+      "id": "ml_core",
+      "type": "backend",
+      "label": "ML & Analysis Core",
+      "sublabel": "sklearn · scipy · numpy",
+      "tag": "80/20 temporal split",
+      "pos": [584, 692],
+      "size": [196, 62],
+      "sources": [
+        { "path": "backend/app/mathematics/features/engineering.py", "line": 30, "end_line": 118, "label": "FeaturePipeline" },
+        { "path": "backend/app/mathematics/evaluation/split.py", "line": 33, "end_line": 109, "label": "temporal_train_test_split" },
+        { "path": "backend/app/mathematics/evaluation/comparison.py", "line": 79, "end_line": 167, "label": "compare_models (RMSE)" }
+      ]
+    },
+    {
+      "id": "math_service",
+      "type": "backend",
+      "label": "MathEngineService",
+      "sublabel": "analysis · predict · opt · sim",
+      "pos": [898, 692],
+      "size": [196, 62],
+      "sources": [
+        { "path": "backend/app/services/math_service.py", "line": 98, "end_line": 165, "label": "evaluate_demand_models" },
+        { "path": "backend/app/services/math_service.py", "line": 402, "end_line": 498, "label": "predict & dynamic risk" },
+        { "path": "backend/app/services/math_service.py", "line": 500, "end_line": 698, "label": "optimize & simulate" }
+      ]
+    },
+    {
+      "id": "gemini_api",
+      "type": "external",
+      "label": "Gemini API (Optional)",
+      "sublabel": "generativelanguage.googleapis",
+      "tag": "fallback if unset",
+      "pos": [1220, 692],
+      "size": [196, 62],
+      "sources": [
+        { "path": "backend/app/services/math_service.py", "line": 700, "end_line": 801, "label": "explain_insights httpx" },
+        { "path": "backend/app/core/config.py", "line": 41, "end_line": 43, "label": "GEMINI_API_KEY / MODEL" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser Client (Vercel Static SPA · dist/public)",
+      "wraps": ["spa", "local_storage", "api_client"],
+      "pad": 22
+    },
+    {
+      "kind": "region",
+      "label": "FastAPI Process (Railway / Local Uvicorn · No External DB)",
+      "wraps": ["fastapi", "domain_guard", "data_service", "memory_store", "math_service", "ml_core", "risk_service", "risk_math"],
+      "pad": 34
+    },
+    {
+      "kind": "security-group",
+      "label": "Mode Isolation: RAILWAY | BUS",
+      "wraps": ["domain_guard", "data_service", "memory_store"],
+      "pad": 12
+    }
+  ],
+  "connections": [
+    { "id": "user-to-spa", "from": "user", "to": "spa", "label": "UI & CSV", "variant": "emphasis" },
+    { "id": "spa-to-cdn", "from": "spa", "to": "map_cdn", "label": "assets & tiles", "variant": "dashed", "fromSide": "top", "toSide": "bottom" },
+    { "id": "spa-to-storage", "from": "spa", "to": "local_storage", "label": "theme / mode", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "spa-to-client", "from": "spa", "to": "api_client", "label": "RQ hooks", "variant": "emphasis" },
+    { "id": "client-to-proxy", "from": "api_client", "to": "proxy", "label": "/api/* fetch", "variant": "emphasis" },
+    { "id": "proxy-to-fastapi", "from": "proxy", "to": "fastapi", "label": "HTTPS /api/*", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" },
+    { "id": "fastapi-to-guard", "from": "fastapi", "to": "domain_guard", "label": "require_mode()", "variant": "security", "fromSide": "left", "toSide": "right" },
+    { "id": "fastapi-to-data", "from": "fastapi", "to": "data_service", "label": "/api/data/*" },
+    { "id": "fastapi-to-math", "from": "fastapi", "to": "math_service", "label": "/math & calc", "variant": "emphasis", "fromSide": "right", "toSide": "right" },
+    { "id": "fastapi-to-risk", "from": "fastapi", "to": "risk_service", "label": "GET /risk/*", "fromSide": "bottom", "toSide": "top" },
+    { "id": "guard-to-data", "from": "domain_guard", "to": "data_service", "label": "CSV validate", "variant": "security", "fromSide": "bottom", "toSide": "top" },
+    { "id": "data-to-store", "from": "data_service", "to": "memory_store", "label": "Lock R/W", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" },
+    { "id": "data-to-risk-math", "from": "data_service", "to": "risk_math", "label": "dashboard risk", "variant": "dashed", "fromSide": "right", "toSide": "left" },
+    { "id": "risk-svc-to-risk-math", "from": "risk_service", "to": "risk_math", "label": "assess risk", "fromSide": "left", "toSide": "right" },
+    { "id": "risk-svc-to-math", "from": "risk_service", "to": "math_service", "label": "eval models", "fromSide": "bottom", "toSide": "top" },
+    { "id": "math-to-risk-math", "from": "math_service", "to": "risk_math", "label": "dynamic risk", "fromSide": "left", "toSide": "right" },
+    { "id": "math-to-ml", "from": "math_service", "to": "ml_core", "label": "fit / eval / FFT", "variant": "emphasis", "fromSide": "left", "toSide": "right" },
+    { "id": "math-to-data", "from": "math_service", "to": "data_service", "label": "datasets", "fromSide": "bottom", "toSide": "right" },
+    { "id": "math-to-gemini", "from": "math_service", "to": "gemini_api", "label": "optional HTTPS", "variant": "dashed", "fromSide": "right", "toSide": "left" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Main Runtime Path",
+      "items": [
+        "Browser loads the React 19 + Wouter SPA (13 routes) built by Vite into dist/public.",
+        "Pages call Orval-generated @tanstack/react-query hooks via customFetch against same-origin /api/*.",
+        "vercel.json rewrites /api/* to Railway in production; vite.config.ts proxies /api to 127.0.0.1:8000 in dev.",
+        "FastAPI mounts health, transport, data, math, and risk routers with CORS and centralized JSON error handlers."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "ML, Forecasting & Risk Paths",
+      "items": [
+        "MathEngineService fits OLS, Random Forest, and Gradient Boosting on a chronological 80/20 split (lowest RMSE wins).",
+        "Correlation (Pearson/Spearman) and FFT seasonality run on mode-filtered demand arrays; prediction enforces a 10.0 pax/h floor.",
+        "RiskPage posts to POST /api/risk/{mode}/calculate (MathEngineService); GET /api/risk/{mode}* routes through RiskEngineService.",
+        "Dashboard (GET /api/data/dashboard/{mode}) uses a 1.12× historical baseline heuristic plus risk probability/score math."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Persistence & Mode Isolation",
+      "items": [
+        "No database exists: TransportDataService keeps RAILWAY and BUS in separate threading.Lock-guarded _ModeStore lists.",
+        "Each partition seeds 2,688 deterministic synthetic rows (4 routes × 28 days × 24 h); custom CSV uploads replace it in memory.",
+        "Browser localStorage holds only metromind-theme and metromind-transport-mode. Process restarts reset backend state.",
+        "artifacts/api-server and lib/db hold only untracked stale build artifacts — neither is an active runtime component."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "External Dependencies & Fallbacks",
+      "items": [
+        "POST /api/math/explain/{mode} calls Gemini API via httpx (15s timeout) only when GEMINI_API_KEY is set; otherwise falls back locally.",
+        "Model fallback order: GEMINI_MODEL (default gemini-3.8-flash), gemini-3.6-flash, gemini-3.5-flash-lite. OPENROUTER_API_KEY is unused.",
+        "index.html loads Leaflet 1.9.4 from unpkg and Inter from Google Fonts; MumbaiMap fetches OpenStreetMap tiles.",
+        "No authentication token flow is wired in the SPA (setAuthTokenGetter in custom-fetch.ts is unused)."
+      ]
+    }
+  ]
+}

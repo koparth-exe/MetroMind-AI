@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2fb4c517-3e53-4e33-9bef-1d0cd3cc6f42",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\candidate.json",
+  "output": "D:\\Parth\\MetroMind AI\\MetroMind-AI-Transport-Optimizer (Copy-Fix)\\.archify\\architecture-metromind-ai-20261228-121248\\metromind-ai-architecture.html",
+  "specification": {
+    "sha256": "be4ba4a23974232b6451c60f35fc01fa23f2115ffe83b4bbc4640040ccb842b2",
+    "bytes": 16424
+  },
+  "artifact": {
+    "sha256": "3d9af2dfe30648b189e615d9a817179a43755004f934824ff9c7d2d75a4eab79",
+    "bytes": 799162
+  }
+}
