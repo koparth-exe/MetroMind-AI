@@ -1,4 +1,5 @@
 # MetroMind AI
+<b>Deployment Status:</b> The frontend preview is live, but the backend is currently not deployed. Features requiring backend services may be unavailable.
 
 <p align="center">
   <b>Applying mathematical models to solve real-world public transit challenges.</b>
@@ -10,11 +11,14 @@
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Vite-7.3-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/scikit--learn-1.5-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/Tests-222%20Passed-brightgreen?style=flat" alt="Tests" />
+  <img src="https://img.shields.io/badge/scikit--learn-1.5-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="scikit-learn" />  
 </p>
 
 <p align="center">
+  <a href="https://metromind-architecture.netlify.app/">
+    <img src="https://img.shields.io/badge/🏗️_SYSTEM_ARCHITECTURE-Explore_Design-6366F1?style=for-the-badge&logo=diagrams.net&logoColor=white" alt="Explore System Architecture" />
+  </a>
+
   <a href="https://metro-mind-ai-metromind-ai.vercel.app">
     <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Open_MetroMind_AI-00C896?style=for-the-badge" alt="Live Demo" />
   </a>
@@ -262,6 +266,18 @@ Representative verified outputs from the canonical demonstration datasets:
 - **Primary Model**: `gemini-3.8-flash`
 - **Automated Fallbacks**: `gemini-3.6-flash`, `gemini-3.5-flash-lite`
 - **Offline Resilience**: Rule-based deterministic local synthesis
+
+---
+
+## 🏗️ System Architecture
+
+Explore the interactive architecture of MetroMind AI, including its frontend, FastAPI backend, API communication, mathematical processing pipeline, and AI integration.
+
+<p align="center">
+  <a href="YOUR_ARCHITECTURE_WEBSITE_URL">
+    <img src="https://img.shields.io/badge/🏗️_EXPLORE_ARCHITECTURE-View_System_Design-2563EB?style=for-the-badge" alt="Explore System Architecture" />
+  </a>
+</p>
 
 ---
 
