@@ -6,24 +6,24 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.14-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-7.3-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/scikit--learn-1.5-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="scikit-learn" />  
+  <a href="https://metro-mind-ai-metromind-ai.vercel.app">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-MetroMind_AI-00A878?style=for-the-badge&logo=vercel&logoColor=white&labelColor=2D333B" alt="Live Demo" />
+  </a>
+    
+  <a href="https://metromind-architecture.netlify.app/">
+    <img src="https://img.shields.io/badge/SYSTEM_DESIGN-Architecture_Map-6366F1?style=for-the-badge&logo=diagrams.net&logoColor=white&labelColor=2D333B" alt="System Architecture" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://metromind-architecture.netlify.app/">
-    <img src="https://img.shields.io/badge/🏗️_SYSTEM_ARCHITECTURE-Explore_Design-6366F1?style=for-the-badge&logo=diagrams.net&logoColor=white" alt="Explore System Architecture" />
-  </a>
-
-  <a href="https://metro-mind-ai-metromind-ai.vercel.app">
-    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Open_MetroMind_AI-00C896?style=for-the-badge" alt="Live Demo" />
-  </a>
+  <img src="https://img.shields.io/badge/Python-3.14-3B434F?style=flat-square&logo=python&logoColor=FFD43B&labelColor=24292F" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-0.115-3B434F?style=flat-square&logo=fastapi&logoColor=00D1B2&labelColor=24292F" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/scikit--learn-1.5-3B434F?style=flat-square&logo=scikit-learn&logoColor=F7931E&labelColor=24292F" alt="scikit-learn" />
+  <br />
+  <img src="https://img.shields.io/badge/React-19-3B434F?style=flat-square&logo=react&logoColor=61DAFB&labelColor=24292F" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3B434F?style=flat-square&logo=typescript&logoColor=60A5FA&labelColor=24292F" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-7.3-3B434F?style=flat-square&logo=vite&logoColor=A78BFA&labelColor=24292F" alt="Vite" />
 </p>
-
 ---
 
 MetroMind AI is a multi-modal public transit intelligence platform designed to forecast passenger demand, quantify corridor overcrowding risk, optimize fleet allocation under operational constraints, simulate environmental stress scenarios, and translate mathematical signals into actionable executive review notes.
